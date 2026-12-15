@@ -6,6 +6,7 @@
     "srcURL": "https://github.com/Securitron83/fpp-WLEDCheckStatus.git",
     "homeURL": "https://github.com/Securitron83/fpp-WLEDCheckStatus",
     "bugURL": "https://github.com/Securitron83/fpp-WLEDCheckStatus/issues",
+    "iconURL": "https://raw.githubusercontent.com/Securitron83/fpp-WLEDCheckStatus/master/icon.png",
     "versions": [
         {
             "minFPPVersion": "9.0",
