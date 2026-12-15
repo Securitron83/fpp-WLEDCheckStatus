@@ -29,7 +29,12 @@ apt-get install -y --no-install-recommends \
 echo "fpp-WLEDCheckStatus: Building C++ plugin (FPP_SRC=${FPP_SRC})..."
 cd "${PLUGIN_DIR}"
 make FPP_SRC="${FPP_SRC}" clean
-make FPP_SRC="${FPP_SRC}" -j"$(nproc)"
+if ! make FPP_SRC="${FPP_SRC}" -j"$(nproc)"; then
+    # A parallel build can run a small board out of memory and crash the
+    # compiler; try once more, one file at a time.
+    echo "Build failed; retrying one file at a time..."
+    make FPP_SRC="${FPP_SRC}" -j1
+fi
 
 echo "fpp-WLEDCheckStatus: Install complete."
 # Ask FPP to restart fppd at a safe moment so the new commands load.
