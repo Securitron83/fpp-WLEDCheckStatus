@@ -3,6 +3,12 @@ SONAME      := lib$(PLUGIN_NAME).so
 
 # FPP source tree — override with: make FPP_SRC=/path/to/fpp/src
 FPP_SRC ?= /opt/fpp/src
+SRCDIR  ?= $(FPP_SRC)
+
+# FPP's shared plugin build settings: platform defines, and -fno-gnu-unique so
+# the plugin can be unloaded cleanly. These go into CFLAGS, used below.
+include $(SRCDIR)/makefiles/common/setup.mk
+include $(SRCDIR)/makefiles/platform/*.mk
 
 CXX      ?= g++
 CXXFLAGS  = -std=gnu++20 -O2 -fPIC -Wall -Wextra
@@ -29,7 +35,7 @@ $(SONAME): $(OBJS)
 	$(CXX) $(LDFLAGS) -o $@ $^ $(LDLIBS)
 
 src/%.o: src/%.cpp
-	$(CXX) $(CXXFLAGS) -c -o $@ $<
+	$(CXX) $(CFLAGS) $(CXXFLAGS) -c -o $@ $<
 
 INSTALL_DIR ?= /home/fpp/media/plugins/$(PLUGIN_NAME)
 
@@ -37,4 +43,4 @@ install: $(SONAME)
 	install -m 755 $(SONAME) $(INSTALL_DIR)/
 
 clean:
-	rm -f $(OBJS) $(SONAME)
+	rm -f $(OBJS) $(OBJS:.o=.d) $(SONAME)

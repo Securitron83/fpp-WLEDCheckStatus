@@ -4,23 +4,45 @@
     "description": "Check WLED device power state from FPP command presets. Turns on devices that are off or stuck in a bad live-mode state before a show starts.",
     "author": "Securitron83",
     "srcURL": "https://github.com/Securitron83/fpp-WLEDCheckStatus.git",
-    "homeURL": "https://github.com/Securitron83/fpp-WLEDCheckStatus",
     "bugURL": "https://github.com/Securitron83/fpp-WLEDCheckStatus/issues",
+    "homeURL": "https://github.com/Securitron83/fpp-WLEDCheckStatus",
     "iconURL": "https://raw.githubusercontent.com/Securitron83/fpp-WLEDCheckStatus/master/icon.png",
+    "allowUpdates": 1,
+    "releaseNotesStyle": "gitHistory",
+    "privacy": {
+        "summary": "Runs on your own network only. Sends on/off and brightness commands to the WLED IP addresses you put in its commands.",
+        "sends": [
+            {
+                "to": "http://the WLED devices you enter in the commands",
+                "what": "power, brightness and live-mode requests",
+                "why": "to make sure each WLED is on before the show starts",
+                "alwaysOn": false
+            }
+        ],
+        "collects": [],
+        "sensors": [],
+        "remoteAccess": "none",
+        "systemChanges": [
+            {
+                "kind": "download",
+                "what": "Installs g++, make, libjsoncpp-dev and libcurl4-openssl-dev from apt at install time to build the plugin"
+            }
+        ],
+        "closedCode": false,
+        "other": "none"
+    },
     "versions": [
         {
             "minFPPVersion": "9.0",
+            "maxFPPVersion": "9.99",
+            "branch": "master",
+            "sha": ""
+        },
+        {
+            "minFPPVersion": "10.0",
             "maxFPPVersion": "0",
             "branch": "master",
-            "sha": "",
-            "allowUpdates": 1
-        }
-    ],
-    "menuItems": [
-        {
-            "title": "WLED Check Status",
-            "page": "content.php",
-            "type": "content"
+            "sha": ""
         }
     ]
 }

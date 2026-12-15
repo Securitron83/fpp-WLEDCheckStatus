@@ -32,5 +32,7 @@ make FPP_SRC="${FPP_SRC}" clean
 make FPP_SRC="${FPP_SRC}" -j"$(nproc)"
 
 echo "fpp-WLEDCheckStatus: Install complete."
-echo "  Restart fppd (FPP Status page) for the new commands to appear."
+# Ask FPP to restart fppd at a safe moment so the new commands load.
+( set +u; source "${FPPDIR:-/opt/fpp}/scripts/common" && setSetting restartFlag 1 ) || true
+echo "  Restart fppd when FPP asks, so the new commands appear."
 echo "  Add 'WLED - Ensure Power On' as the first entry in your show playlist."
